@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Briddhi · Investor Analytics Platform</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+
+<link rel="stylesheet" href="assets/styles.css?v=11" />
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231E40AF'/><path d='M9 22V10h6c3 0 5 1.7 5 4 0 1.7-1 2.9-2.5 3.4 1.8.4 3 1.7 3 3.6 0 2.5-2 4-5 4Zm3-7h3c1.4 0 2.2-.6 2.2-1.6S16.4 12 15 12h-3Zm0 5h3.5c1.5 0 2.4-.6 2.4-1.7s-.9-1.7-2.4-1.7H12Z' fill='%23FF7A1A'/></svg>" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============================== SIDEBAR ============================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M3 17 9 11 13 15 21 7" stroke="#FF7A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 7H21V13" stroke="#FF7A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name"><span style="color:#5B8DEF">BRIDDH</span><span style="color:#FF7A1A">I</span></div>
+        <div class="brand-sub">Investor Intel</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group-label">Analytics</div>
+
+      <a class="nav-item active" data-route="overview">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 13h4v8H3zM10 3h4v18h-4zM17 9h4v12h-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        Executive Overview
+      </a>
+      <a class="nav-item" data-route="investors">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M15 14c2.5 0 5 1.7 5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Investors
+        <span class="nav-badge" id="navInvCount">—</span>
+      </a>
+      <a class="nav-item" data-route="funds">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        Fund Analytics
+      </a>
+      <a class="nav-item" data-route="geography">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.8"/></svg>
+        Geography
+      </a>
+      <a class="nav-item" data-route="demographics">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Demographics
+      </a>
+      <a class="nav-item" data-route="behavior">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8m8 12V4m8 16v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Behavior &amp; Sentiment
+      </a>
+
+      <div class="nav-group-label">Operations</div>
+      <a class="nav-item" data-route="pipeline">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M6 12h12M9 18h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Onboarding Pipeline
+        <span class="nav-badge" id="navPipeCount">—</span>
+      </a>
+      <a class="nav-item" data-route="kyc">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11l3 3v13H5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        KYC &amp; Documents
+        <span class="nav-badge" id="navKycCount">—</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div>BRIDDHI FINANCIAL TECHNOLOGIES</div>
+      <div style="margin-top:4px">v1.0 · Snapshot 23 May 2026</div>
+    </div>
+  </aside>
+
+  <!-- ============================== HEADER =============================== -->
+  <header class="header">
+    <div class="header-title">
+      <span class="crumb">Analytics</span><span class="sep">/</span><span id="hdrPage">Executive Overview</span>
+      <span style="margin-left:14px;display:inline-flex;align-items:center;font-size:11px;color:var(--text-3);font-weight:500"><span class="live-dot"></span>Live · book updated continuously</span>
+    </div>
+    <div class="header-right">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="globalSearch" placeholder="Search investors, funds, customer IDs…" />
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle light / dark mode">
+        <span class="knob">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none">
+            <path id="themeIconPath" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor"/>
+          </svg>
+        </span>
+      </button>
+      <button class="btn-icon" title="Export"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="btn-icon" title="Notifications"><svg viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9ZM10 21a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="avatar">
+        <div class="avatar-pic">SR</div>
+        <div class="avatar-name">Syed R.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================== MAIN ================================= -->
+  <main class="main" id="main">
+
+    <!-- ============== EXECUTIVE OVERVIEW =============================== -->
+    <section class="page active" id="page-overview">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Executive Overview</h1>
+          <p class="page-sub">A single pane on AUM, active investors and fund mix — running LUMPSUM &amp; SIP investments only.</p>
+        </div>
+        <div class="toolbar">
+          <select class="select" id="ovWindow">
+            <option value="all">All time</option>
+            <option value="ytd">Year to date</option>
+            <option value="q">Last 90 days</option>
+            <option value="m">Last 30 days</option>
+          </select>
+          <button class="btn"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-3-6.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Refresh</button>
+          <button class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Export</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="ovKpis"></div>
+
+      <div class="row c-3-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Inflow trend — monthly contributed capital</div>
+              <div class="card-sub">Aggregated investment amount per calendar month</div>
+            </div>
+            <div class="card-actions">
+              <span class="chip brand">●  Total inflow</span>
+              <span class="chip blue">●  Transactions</span>
+            </div>
+          </div>
+          <div class="chart-wrap h-300"><canvas id="chOvFlow"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Risk profile of AUM</div>
+              <div class="card-sub">By fund risk classification</div>
+            </div>
+          </div>
+          <div class="chart-wrap h-260"><canvas id="chOvRisk"></canvas></div>
+          <div id="ovRiskLegend" class="mt-12"></div>
+        </div>
+      </div>
+
+      <div class="row c-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Fund allocation</div>
+              <div class="card-sub">Share of AUM per fund (top 8 + others)</div>
+            </div>
+          </div>
+          <div id="ovFundBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Top investors by AUM</div>
+              <div class="card-sub">Click a row to drill into the portfolio</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl" id="ovTopTbl">
+              <thead><tr><th>Investor</th><th class="num">AUM</th><th class="num">Tx</th><th>Mix</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="row c-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Recent activity</div>
+              <div class="card-sub">Last 10 contributions</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl" id="ovRecentTbl">
+              <thead><tr><th>Date</th><th>Investor</th><th>Fund</th><th>Type</th><th class="num">Amount</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">LUMPSUM vs SIP capital mix</div>
+              <div class="card-sub">Contribution style of running investors</div>
+            </div>
+          </div>
+          <div class="chart-wrap h-260"><canvas id="chOvType"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== INVESTORS ======================================= -->
+    <section class="page" id="page-investors">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Investors</h1>
+          <p class="page-sub">Complete book of customers with running LUMPSUM or SIP investments at Briddhi.</p>
+        </div>
+        <div class="toolbar">
+          <select class="select" id="invFilterGender">
+            <option value="">All genders</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+          </select>
+          <select class="select" id="invFilterRisk">
+            <option value="">All risks</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+          <select class="select" id="invFilterType">
+            <option value="">LUMPSUM &amp; SIP</option>
+            <option value="LUMPSUM">LUMPSUM only</option>
+            <option value="SIP">SIP only</option>
+            <option value="BOTH">Mixed (both)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="invKpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Investor book</div>
+            <div class="card-sub" id="invCountLabel">—</div>
+          </div>
+          <div class="toolbar">
+            <select class="select" id="invSort">
+              <option value="aum">Sort: AUM ↓</option>
+              <option value="tx">Sort: # transactions ↓</option>
+              <option value="recent">Sort: Most recent</option>
+              <option value="name">Sort: Name A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" id="invTbl">
+            <thead><tr>
+              <th>Investor</th>
+              <th>Age</th>
+              <th>Region</th>
+              <th>Funds</th>
+              <th>Style</th>
+              <th>Risk profile</th>
+              <th class="num">AUM</th>
+              <th class="num">Avg ticket</th>
+              <th class="num">Tx</th>
+              <th>First → Last</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== FUND ANALYTICS ================================== -->
+    <section class="page" id="page-funds">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Fund Analytics</h1>
+          <p class="page-sub">AUM, holder concentration and inflow patterns at the fund level.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="fundKpis"></div>
+
+      <div class="card mb-16">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Institutional partners</div>
+            <div class="card-sub">Asset management companies whose funds are on the Briddhi platform</div>
+          </div>
+        </div>
+        <div class="partners-grid" id="partnersGrid"></div>
+      </div>
+
+      <div class="row c-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">AUM by fund</div>
+              <div class="card-sub">Total contributed capital, ranked</div>
+            </div>
+          </div>
+          <div class="chart-wrap h-300"><canvas id="chFundAUM"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">LUMPSUM vs SIP by fund</div>
+              <div class="card-sub">Capital style split</div>
+            </div>
+          </div>
+          <div class="chart-wrap h-300"><canvas id="chFundType"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Fund book</div>
+            <div class="card-sub">Per-fund concentration and ticket dynamics</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" id="fundTbl">
+            <thead><tr>
+              <th>Fund</th>
+              <th>AMC</th>
+              <th>Risk</th>
+              <th class="num">AUM</th>
+              <th class="num">Share</th>
+              <th class="num">Holders</th>
+              <th class="num">Tx</th>
+              <th class="num">Avg ticket</th>
+              <th class="num">LUMPSUM</th>
+              <th class="num">SIP</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== GEOGRAPHY ======================================= -->
+    <section class="page" id="page-geography">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Geography</h1>
+          <p class="page-sub">Where running investors live, by postal-code derived district.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="geoKpis"></div>
+
+      <div class="row c-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">AUM by division</div>
+              <div class="card-sub">Bangladesh choropleth — darker = more capital</div>
+            </div>
+          </div>
+          <div class="bd-map-wrap" id="bdMapWrap">
+            <svg id="bdMap" class="bd-map" viewBox="0 0 500 620" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="bd-tooltip" id="bdTooltip"></div>
+          </div>
+          <div class="bd-legend">
+            <span class="tick">৳0</span>
+            <div class="bd-legend-bar"></div>
+            <span class="tick right" id="bdLegendMax">—</span>
+          </div>
+          <div class="bd-unknown-callout" id="bdUnknown" style="display:none">
+            <span class="label">Investors without captured postal code</span>
+            <span class="val" id="bdUnknownVal">—</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Investor headcount by city</div>
+              <div class="card-sub">Where investors are based</div>
+            </div>
+          </div>
+          <div id="geoCityBars"></div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Region detail</div>
+            <div class="card-sub">Drill into city / area / division</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" id="geoTbl">
+            <thead><tr>
+              <th>Postal code</th><th>Area</th><th>City</th><th>Division</th>
+              <th class="num">Investors</th><th class="num">AUM</th><th class="num">Avg ticket</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="empty" id="geoNote" style="text-align:left;padding:14px 4px 0">
+          <span class="chip gold">●  Data quality</span>
+          <span style="margin-left:8px"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== DEMOGRAPHICS ==================================== -->
+    <section class="page" id="page-demographics">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Demographics</h1>
+          <p class="page-sub">Who Briddhi's running investors are — age, gender and acquisition channel.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="demoKpis"></div>
+
+      <div class="row c-3">
+        <div class="card">
+          <div class="card-head"><div><div class="card-title">Gender split</div><div class="card-sub">Investor headcount</div></div></div>
+          <div class="chart-wrap h-260"><canvas id="chDemoGender"></canvas></div>
+          <div id="demoGenderLegend" class="mt-12"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><div class="card-title">Age brackets</div><div class="card-sub">Of investors with reported age</div></div></div>
+          <div class="chart-wrap h-260"><canvas id="chDemoAge"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><div class="card-title">Gender vs AUM</div><div class="card-sub">Capital weighted</div></div></div>
+          <div class="chart-wrap h-260"><canvas id="chDemoGenderAum"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head">
+          <div><div class="card-title">Acquisition channel performance</div><div class="card-sub">Who brings in investors and how much capital they unlock</div></div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" id="demoSourceTbl">
+            <thead><tr><th>Source / Referrer</th><th class="num">Investors</th><th class="num">Tx</th><th class="num">AUM</th><th class="num">Avg ticket</th><th class="num">Capital share</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== BEHAVIOR & SENTIMENT ============================ -->
+    <section class="page" id="page-behavior">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Behavior &amp; Sentiment</h1>
+          <p class="page-sub">Patterns of contribution, fund diversification and reported satisfaction.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="behKpis"></div>
+
+      <div class="row c-2-1">
+        <div class="card">
+          <div class="card-head"><div><div class="card-title">Contribution-style segments</div><div class="card-sub">How investors split their capital between LUMPSUM and SIP</div></div></div>
+          <div class="chart-wrap h-300"><canvas id="chBehStyle"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><div class="card-title">Diversification</div><div class="card-sub">Number of unique funds held per investor</div></div></div>
+          <div class="chart-wrap h-300"><canvas id="chBehDiv"></canvas></div>
+        </div>
+      </div>
+
+      <div class="row c-2-1 mt-16">
+        <div class="card">
+          <div class="card-head">
+            <div><div class="card-title">Sentiment captured</div><div class="card-sub">Customer feedback recorded after contribution</div></div>
+            <span class="chip" id="behSentCoverage">—</span>
+          </div>
+          <div class="chart-wrap h-260"><canvas id="chBehSent"></canvas></div>
+          <div id="behSentLegend" class="mt-12"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><div class="card-title">Repeat behavior</div><div class="card-sub">Days between an investor's first and last contribution</div></div></div>
+          <div class="table-wrap">
+            <table class="tbl" id="behRepeatTbl">
+              <thead><tr><th>Investor</th><th class="num">Tx</th><th class="num">Span (days)</th><th class="num">Cadence</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head"><div><div class="card-title">Behavioral signals</div><div class="card-sub">Auto-generated insights from the running book</div></div></div>
+        <div id="behSignals"></div>
+      </div>
+    </section>
+
+    <!-- ============== ONBOARDING PIPELINE ============================= -->
+    <section class="page" id="page-pipeline">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Onboarding Pipeline</h1>
+          <p class="page-sub">Leads collected but not yet converted to a running investment.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="pipeKpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><div class="card-title">Pipeline stages</div><div class="card-sub">Distribution of leads by status</div></div>
+        </div>
+        <div id="pipeStageBars"></div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-head">
+          <div><div class="card-title">Leads</div><div class="card-sub" id="pipeCountLabel">—</div></div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" id="pipeTbl">
+            <thead><tr><th>Lead</th><th>Phone</th><th>Source</th><th>Stage</th><th>Since</th><th class="num">Days open</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== KYC & DOCUMENTS ================================= -->
+    <section class="page" id="page-kyc">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">KYC &amp; Documents</h1>
+          <p class="page-sub">Per-customer document vault. Tracks completeness of required KYC artefacts pulled from <code style="color:var(--brand-1)">/Customer/</code>.</p>
+        </div>
+        <div class="toolbar">
+          <select class="select" id="kycFilter">
+            <option value="all">All customers</option>
+            <option value="investor">Investors only</option>
+            <option value="lead">Leads only</option>
+            <option value="incomplete">Incomplete KYC only</option>
+            <option value="complete">Complete KYC only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kycKpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">KYC completion across the book</div>
+            <div class="card-sub">Required artefacts: Photo · NID · Signature · BO Account · Bank · Nominee</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" id="kycTbl">
+            <thead><tr>
+              <th>Customer</th>
+              <th>Status</th>
+              <th class="num">Files</th>
+              <th>Photo</th>
+              <th>NID</th>
+              <th>Sig</th>
+              <th>BO</th>
+              <th>Bank</th>
+              <th>TIN</th>
+              <th>Nominee</th>
+              <th>Receipt</th>
+              <th class="num">Completion</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================== MODAL =============================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div id="modalHead"></div>
+      <button class="modal-close" id="modalClose">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="assets/data.js?v=11"></script>
+<script src="assets/app.js?v=11"></script>
+</body>
+</html>
